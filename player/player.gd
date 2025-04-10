@@ -8,7 +8,7 @@ const MOTION_INTERPOLATE_SPEED = 10
 const ROTATION_INTERPOLATE_SPEED = 10
 
 const MIN_AIRBORNE_TIME = 0.1
-const JUMP_SPEED = 7
+const JUMP_SPEED = 10
 const MAX_JUMPS = 2
 
 var airborne_time = 100
@@ -180,12 +180,14 @@ func apply_input(delta: float):
 func jump():
 	animate(ANIMATIONS.JUMP_UP)
 	sound_effect_jump.play()
+	$OSCClient.send_message("/player/jump", [jump_count])
 
 
 @rpc("call_local")
 func land():
 	animate(ANIMATIONS.JUMP_DOWN)
 	sound_effect_land.play()
+	$OSCClient.send_message("/player/land", [jump_count])
 
 
 @rpc("call_local")
@@ -199,11 +201,13 @@ func shoot():
 	fire_cooldown.start()
 	sound_effect_shoot.play()
 	add_camera_shake_trauma(0.35)
+	$OSCClient.send_message("/player/shoot", [])
 
 
 @rpc("call_local")
 func hit():
 	add_camera_shake_trauma(.75)
+	$OSCClient.send_message("/player/hit", [])
 
 
 @rpc("call_local")

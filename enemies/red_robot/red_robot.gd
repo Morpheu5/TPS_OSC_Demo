@@ -75,6 +75,7 @@ func resume_approach():
 
 @rpc("call_local")
 func hit():
+	$OSCClient.send_message("/enemy/hit", [])
 	if dead:
 		return
 	var param = "parameters/hit" + str(randi() % 3 + 1) + "/request"
@@ -82,6 +83,7 @@ func hit():
 	hit_sound.play()
 	health -= 1
 	if health == 0:
+		$OSCClient.send_message("/enemy/destroyed", [])
 		dead = true
 		animation_tree.active = false
 		model.visible = false
@@ -108,6 +110,8 @@ func shoot():
 	var ray_origin = ray_from.global_transform.origin
 	var ray_dir = -gt.basis.z
 	var max_dist = 1000
+	
+	$OSCClient.send_message("/enemy/shoot", [])
 
 	var col = get_world_3d().direct_space_state.intersect_ray(PhysicsRayQueryParameters3D.create(ray_origin, ray_origin + ray_dir * max_dist, 0xFFFFFFFF, [self] ))
 	if not col.is_empty():
