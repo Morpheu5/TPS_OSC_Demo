@@ -8,9 +8,11 @@ const MOTION_INTERPOLATE_SPEED = 10
 const ROTATION_INTERPOLATE_SPEED = 10
 
 const MIN_AIRBORNE_TIME = 0.1
-const JUMP_SPEED = 5
+const JUMP_SPEED = 7
+const MAX_JUMPS = 2
 
 var airborne_time = 100
+var jump_count = 0
 
 var orientation = Transform3D()
 var root_motion = Transform3D()
@@ -94,17 +96,20 @@ func apply_input(delta: float):
 	airborne_time += delta
 	if is_on_floor():
 		if airborne_time > 0.5:
+			jump_count = 0
 			land.rpc()
 		airborne_time = 0
 
 	var on_air = airborne_time > MIN_AIRBORNE_TIME
 
-	if not on_air and player_input.jumping:
+	if (not on_air or (on_air and jump_count < MAX_JUMPS)) and player_input.jumping:
 		velocity.y = JUMP_SPEED
+		jump_count += 1
 		on_air = true
 		# Increase airborne time so next frame on_air is still true
 		airborne_time = MIN_AIRBORNE_TIME
 		jump.rpc()
+		print(jump_count)
 
 	player_input.jumping = false
 
