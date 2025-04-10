@@ -4,6 +4,8 @@ const RedRobot = preload("res://enemies/red_robot/red_robot.tscn")
 const PlayerScene = preload("res://player/player.tscn")
 var lightmap_gi = null
 
+var _player = null
+
 signal quit
 #warning-ignore:unused_signal
 signal replace_main_scene # Useless, but needed as there is no clean way to check if a node exposes a signal
@@ -114,6 +116,7 @@ func add_player(id: int, spawn_point: Marker3D = null):
 	if spawn_point == null:
 		spawn_point = player_spawn_points.get_child(randi() % player_spawn_points.get_child_count())
 	var player = PlayerScene.instantiate()
+	_player = player
 	player.name = str(id)
 	player.player_id = id
 	player.transform = spawn_point.transform
@@ -124,3 +127,15 @@ func _input(event):
 	if event.is_action_pressed("quit"):
 		Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
 		emit_signal("quit")
+
+
+func _on_timer_timeout() -> void:
+	var robots = spawn_node.get_children() # Assuming these are only robots
+	var dists = []
+	for r in robots:
+		var robot = r as CharacterBody3D
+		var d: int = ceil(_player.position.distance_to(robot.position))
+		if d > 0:
+			dists.push_back(d)
+	$OSCClient.send_message("/enemy_distance", [dists.min()])
+	pass # Replace with function body.
