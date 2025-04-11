@@ -1,6 +1,6 @@
 # Custom TPS Demo
 
-This game is based on the TPS Demo from Godot Engine (see below) and adapted to emit OSC messages for a project on adaptive game music.
+This game is based on the [TPS Demo from Godot Engine](https://github.com/godotengine/tps-demo) (see below) and adapted to emit OSC messages for a project on adaptive game music.
 
 ---
 
