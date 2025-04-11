@@ -1,3 +1,9 @@
+# Custom TPS Demo
+
+This game is based on the TPS Demo from Godot Engine (see below) and adapted to emit OSC messages for a project on adaptive game music.
+
+---
+
 # Third Person Shooter Demo
 
 Third person shooter demo made using [Godot Engine](https://godotengine.org).
